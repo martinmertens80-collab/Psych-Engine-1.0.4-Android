@@ -5,7 +5,8 @@ on: workflow_dispatch
 jobs:
   Build:
     name: ${{ matrix.name }}
-    strategy:
+    strategy:   
+      fail-fast: false
       matrix:
         include:
           - name: Windows
