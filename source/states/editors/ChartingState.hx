@@ -218,6 +218,9 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 	override function create()
 	{
+		#if android
+mobile.backend.PsychJNI.setOrientation(720, 1280, false, 'Portrait');
+#end
 		if(Difficulty.list.length < 1) Difficulty.resetList();
 		_keysPressedBuffer.resize(keysArray.length);
 
@@ -5129,6 +5132,9 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 	override function destroy()
 	{
+		#if android
+mobile.backend.PsychJNI.setOrientation(1280, 720, false, 'LandscapeLeft LandscapeRight');
+#end
 		Note.globalRgbShaders = [];
 		backend.NoteTypesConfig.clearNoteTypesData();
 
