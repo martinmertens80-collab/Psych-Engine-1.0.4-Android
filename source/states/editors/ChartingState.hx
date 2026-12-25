@@ -401,7 +401,12 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			mainBox.setPosition(chartEditorSave.data.mainBoxPosition[0], chartEditorSave.data.mainBoxPosition[1]);
 		if(chartEditorSave.data.infoBoxPosition != null && chartEditorSave.data.infoBoxPosition.length > 1)
 			infoBox.setPosition(chartEditorSave.data.infoBoxPosition[0], chartEditorSave.data.infoBoxPosition[1]);
-
+            var boxCam:FlxCamera = new FlxCamera();
+            boxCam.bgColor.alpha = 0;
+            boxCam.zoom = 1.25;
+            FlxG.cameras.add(boxCam, false);
+            mainBox.cameras = [boxCam];
+            mainBox.setPosition(848, 104);
 		upperBox = new PsychUIBox(40, 40, 330, 300, ['File', 'Edit', 'View']);
 		upperBox.scrollFactor.set();
 		upperBox.isMinimized = true;
